@@ -10,8 +10,8 @@ Local Metabase setup running on Postgres 16, via Docker Compose. Built/tested on
 
 1. Clone the repo:
    ```bash
-   git clone <your-repo-url>
-   cd <repo-folder>
+   git clone https://github.com/phaberman/metabase.git
+   cd metabase
    ```
 
 2. Create your `.env` file from the example:
@@ -67,12 +67,12 @@ Data is stored in two named volumes:
 To inspect or back them up:
 ```bash
 docker volume ls
-docker volume inspect <project-name>_metabase-db-data
+docker volume inspect metabase_metabase-db-data
 ```
 
 Quick backup:
 ```bash
-docker run --rm -v <project-name>_metabase-db-data:/data -v $(pwd):/backup alpine tar czf /backup/metabase-db-backup.tar.gz -C /data .
+docker run --rm -v metabase_metabase-db-data:/data -v $(pwd):/backup alpine tar czf /backup/metabase-db-backup.tar.gz -C /data .
 ```
 
 ## Troubleshooting
